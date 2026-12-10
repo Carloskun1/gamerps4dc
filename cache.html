@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es" class="dcm" manifest="nexhen.manifest">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#03020a">
+<title>DCM // NEXHEN — caché offline</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="layers" aria-hidden="true">
+  <div class="aurora a1"></div>
+  <div class="aurora a2"></div>
+  <div class="grid"></div>
+  <div class="fade-floor"></div>
+  <div class="vignette"></div>
+</div>
+
+<main class="centre">
+  <p class="eyebrow">Dark Dimension · Offline</p>
+  <h1 id="msgs">Instalando caché</h1>
+  <div class="bar-track"><div class="bar-fill" id="barFill"></div></div>
+  <p class="pct" id="pct">Preparando…</p>
+  <a class="back" id="backLink" href="index.html">Volver al host</a>
+  <p class="run-sub" style="margin-top:26px">DCM // NEXHEN · Beyond the system</p>
+</main>
+
+<script>
+(function () {
+  var msgs = document.getElementById("msgs");
+  var pct = document.getElementById("pct");
+  var bar = document.getElementById("barFill");
+  var back = document.getElementById("backLink");
+
+  function setBar(n) {
+    if (bar) bar.style.width = n + "%";
+  }
+
+  function done(already) {
+    if (msgs) msgs.textContent = already ? "Caché ya instalada" : "Caché instalada";
+    if (pct) pct.textContent = "Cierra y vuelve a abrir el navegador";
+    setBar(100);
+    if (back) back.style.display = "inline-block";
+  }
+
+  function fail() {
+    if (msgs) msgs.textContent = "No se pudo instalar";
+    if (pct) pct.textContent = "Borra los datos del navegador y reintenta";
+    setBar(100);
+    if (back) back.style.display = "inline-block";
+  }
+
+  var app = window.applicationCache;
+  if (!app) {
+    if (msgs) msgs.textContent = "Este navegador no guarda caché";
+    if (pct) pct.textContent = "Ábrelo en la PS4 para instalarla";
+    if (back) back.style.display = "inline-block";
+    return;
+  }
+
+  setBar(4);
+
+  app.addEventListener("progress", function (e) {
+    var n = 0;
+    if (e && e.total) n = Math.round((e.loaded / e.total) * 100);
+    if (pct) pct.textContent = "Descargando " + n + "%";
+    setBar(4 + n * 0.94);
+  }, false);
+
+  app.addEventListener("cached", function () { done(false); }, false);
+  app.addEventListener("updateready", function () {
+    try { app.swapCache(); } catch (e) {}
+    done(false);
+  }, false);
+  app.addEventListener("error", function () { fail(); }, false);
+
+  if (app.status === app.CACHED || app.status === app.UPDATEREADY) done(true);
+  else {
+    try { app.update(); } catch (e) {}
+  }
+})();
+</script>
+</body>
+</html>

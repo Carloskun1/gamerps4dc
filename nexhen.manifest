@@ -1,0 +1,21 @@
+CACHE MANIFEST
+# DCM // NEXHEN — BEYOND THE SYSTEM · 14.00 / 14.02
+
+CACHE:
+index.html
+host.html
+style.css
+js/nexhen.js
+nexhen.bin
+goldhen_2.4b18.14.bin
+slopkit/jb.js
+slopkit/afterglow.js
+slopkit/core.js
+slopkit/int64.js
+slopkit/mem.js
+slopkit/ps4_offsets.js
+slopkit/patches/1400.bin
+slopkit/patches/1402.bin
+
+NETWORK:
+*

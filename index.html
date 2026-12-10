@@ -1,51 +1,136 @@
 <!DOCTYPE html>
-<html><head>
-<title>PS4 Exploit Host by GamerHack</title>
+<html lang="es" class="dcm" data-fw="none">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#03020a">
+<title>DCM // NEXHEN — BEYOND THE SYSTEM · PS4 14.00 / 14.02</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<script>
-var histlength=history.length;history.go(-histlength);
-</script>
-<h1 id=msgs>PS4 Exploit Host by GamerHack</h1>
-<hr>
-<br>
-<div id=menu>
-<h1 style="font-size: 18px;color: yellow;">Select Your Firmware</h1>
-<button class="btn btn-multi" onmouseover="msgs.innerHTML='PS4 GoldHEN Host for 5.05 and 7.00 to 14.02 FW - (Auto Exploit Selection)'" onmouseout="msgs.innerHTML='PS4 Exploit Host by GamerHack'" onclick="location.replace('g2all/index.html')"> GoldHEN Multi FW </button>
-<button class="btn" onmouseover="msgs.innerHTML='PS4 5.05 FW Host v2.5'" onmouseout="msgs.innerHTML='PS4 Exploit Host by GamerHack'" onclick="location.replace('505/index.html')"> 5.05 FW v2.5 </button>
-<a href="672goldhen/index.html"><button class="btn" onmouseover="msgs.innerHTML='PS4 6.72 FW GoldHEN Host'" onmouseout="msgs.innerHTML='PS4 Exploit Host by GamerHack'"> 6.72 FW GoldHEN </button></a>
-<a href="672/index.html"><button class="btn" onmouseover="msgs.innerHTML='PS4 6.72 FW Host v3.0'" onmouseout="msgs.innerHTML='PS4 Exploit Host by GamerHack'"> 6.72 FW v3.0 </button></a>
-<br>
-<a href="900goldhen/index.html"><button class="btn" onmouseover="msgs.innerHTML='PS4 9.00 FW GoldHEN Host - (FontFaceSet Webkit)'" onmouseout="msgs.innerHTML='PS4 Exploit Host by GamerHack'"> 9.00 FW GoldHEN </button></a>
-<a href="900v3/index.html"><button class="btn" onmouseover="msgs.innerHTML='PS4 9.00 FW Host v3.0 - (FontFaceSet Webkit)'" onmouseout="msgs.innerHTML='PS4 Exploit Host by GamerHack'"> 9.00 FW v3.0 </button></a>
-<br>
-<button class="btn" onmouseover="msgs.innerHTML='Restore a Host to User&#8217;s Guide without using DNS'" onmouseout="msgs.innerHTML='PS4 Exploit Host by GamerHack'" onclick="location.replace('restore/index.html')"> Restore Host </button>
-<br>
-<button class="btn btn-onln" onmouseover="msgs.innerHTML='If you like my work you can support me with a donation.'" onmouseout="msgs.innerHTML='PS4 Exploit Host by GamerHack'" onclick="donations()" style="margin-top: 137px;margin-bottom: 77px;width: 468px;"> For Donations (Only in Cryptocurrencies) </button>
-<h1 style="margin-top: 78px;">Designed by:<a href="https://twitter.com/GamerHack93" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@GamerHack93</a>A special thanks to all the devs on the scene.</h1>
-</div>
-<div id=crypto>
-<h1 style="font-size: 18px;color: yellow;">Donate with Bitcoin (BTC):</h1>
-<img src="btc.jpg" width="150" height="150">
-<br>
-<h1 style="font-size: 18px;">bc1q6cnsykmvem6zgw8wag3ygee0jkhtxj6rkp2nrm</h1>
-<br>
-<h1 style="font-size: 18px;color: yellow;">Donate with Ethereum (ETH):</h1>
-<img src="eth.jpg" width="150" height="150">
-<h1 style="font-size: 18px;">0x7Ae1825ddE196925dB8B7832F436cA0eAeaF932c</h1>
-<button class="btn" onclick="load_menu()"> Return </button>
-</div>
-<script>
-function donations(){
-document.getElementById("crypto").style.display = "block";
-document.getElementById("menu").style.display = "none";
-}
 
-function load_menu(){
-document.getElementById("menu").style.display = "block";
-document.getElementById("crypto").style.display = "none";
-}
-</script>
+<canvas id="dimension" width="1" height="1" aria-hidden="true"></canvas>
+
+<div class="layers" aria-hidden="true">
+  <div class="aurora a1"></div>
+  <div class="aurora a2"></div>
+  <div class="aurora a3"></div>
+  <div class="grid"></div>
+  <div class="fade-floor"></div>
+  <div class="rings">
+    <svg viewBox="0 0 400 400" fill="none" stroke="rgba(140,170,255,0.30)" stroke-width="1">
+      <circle cx="200" cy="200" r="190" stroke-dasharray="2 9"></circle>
+      <circle cx="200" cy="200" r="150" stroke="rgba(180,75,255,0.34)" stroke-dasharray="1 14"></circle>
+      <circle cx="200" cy="200" r="112" stroke="rgba(63,227,214,0.24)"></circle>
+      <path d="M200 40 L338 280 L62 280 Z" stroke="rgba(140,170,255,0.22)"></path>
+      <path d="M200 360 L62 120 L338 120 Z" stroke="rgba(180,75,255,0.16)"></path>
+    </svg>
+  </div>
+  <div class="scan"></div>
+  <div class="vignette"></div>
+</div>
+
+<div class="shell">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark"><i></i><i></i></span>
+      <span class="brand-name">DCM</span>
+      <span class="brand-sep"></span>
+      <span class="brand-name">NEXHEN</span>
+      <span class="brand-sep"></span>
+      <span class="chip">Edición 14.00</span>
+    </div>
+    <div class="sysline">
+      <span class="dot"></span>
+      <span id="sysFw">Detectando sistema</span>
+      <button class="fx-toggle" id="fxToggle" type="button">Efectos</button>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <section class="core">
+      <i class="cnr tl"></i><i class="cnr tr"></i><i class="cnr bl"></i><i class="cnr br"></i>
+      <span class="watermark" aria-hidden="true">El Arabe</span>
+
+      <p class="eyebrow">Dark Dimension · Kernel Entry</p>
+      <h1 class="title">
+        <span class="l1">BEYOND</span>
+        <span class="l2">The System</span>
+      </h1>
+
+      <p class="lede">
+        Un solo salto desde el navegador al núcleo: el exploit entra por WebKit, los parches
+        de firmware abren el kernel y el payload arranca en su propio hilo. Elige qué se
+        ejecuta en la consola — nada se hace sin que lo pidas.
+      </p>
+
+      <div class="actions">
+        <button class="act act-primary" id="runNexhen" type="button" data-mode="nexhen">
+          <span class="edge"></span>
+          <span class="bar"></span>
+          <span class="act-line">Ejecutar nexHEN</span>
+          <span class="act-meta">nexhen.bin · v1.05 · tras el parche de firmware</span>
+        </button>
+
+        <button class="act" id="runGoldhen" type="button" data-mode="goldhen">
+          <span class="bar"></span>
+          <span class="act-line">Ejecutar GoldHEN</span>
+          <span class="act-meta">goldhen_2.4b18.14.bin · enabler completo</span>
+        </button>
+
+        <button class="act act-ghost" id="installCache" type="button">
+          <span class="bar"></span>
+          <span class="act-line">Instalar caché offline</span>
+          <span class="act-meta">guarda el host en la consola para abrirlo sin red</span>
+        </button>
+      </div>
+
+      <p class="hint" id="hint">Comprobando firmware…</p>
+
+      <div class="strip">
+        <div><b>Cadena</b><span>afterglow · apm UAF</span></div>
+        <div><b>Parche</b><span id="patchName">1400.bin / 1402.bin</span></div>
+        <div><b>Transporte</b><span>WebKit → kernel</span></div>
+      </div>
+    </section>
+
+    <aside class="module">
+      <h2>Módulo de sistema</h2>
+
+      <div class="row"><i>Firmware</i><b id="rowFw">—</b></div>
+      <div class="row"><i>Estado</i><b id="rowState">en espera</b></div>
+      <div class="row"><i>Cadena</i><b>afterglow</b></div>
+      <div class="row"><i>Parches</i><b id="rowPatch">—</b></div>
+      <div class="row"><i>Payload</i><b id="rowPayload">—</b></div>
+
+      <div class="tiles">
+        <div class="tile" data-fwkey="14.00">
+          <b>14.00</b>
+          <em>soportado · 1400.bin</em>
+        </div>
+        <div class="tile" data-fwkey="14.02">
+          <b>14.02</b>
+          <em>soportado · 1402.bin</em>
+        </div>
+      </div>
+
+      <p class="legal">
+        Solo se carga código en tu propia consola. Un intento consume el vector de ese
+        arranque: si algo falla, reinicia la PS4 antes de reintentar.
+      </p>
+    </aside>
+
+  </main>
+
+  <footer class="foot">
+    <strong>DCM // NEXHEN</strong>
+    <span>Beyond the system</span>
+  </footer>
+
+</div>
+
+<script src="js/nexhen.js"></script>
 </body>
 </html>

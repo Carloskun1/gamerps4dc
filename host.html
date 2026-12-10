@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es" class="dcm">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#03020a">
+<title>DCM // NEXHEN — ejecución</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="layers" aria-hidden="true">
+  <div class="aurora a1"></div>
+  <div class="aurora a2"></div>
+  <div class="grid"></div>
+  <div class="fade-floor"></div>
+  <div class="scan"></div>
+  <div class="vignette"></div>
+</div>
+
+<main class="run-wrap">
+  <section class="run">
+    <div class="ring" aria-hidden="true">
+      <i></i>
+      <i class="arc"></i>
+      <i class="core-dot"></i>
+    </div>
+
+    <p class="eyebrow" id="runMode">DARK DIMENSION</p>
+    <h1 class="run-msg" id="msgs">Preparando la cadena…</h1>
+    <p class="run-sub" id="runSub">No cierres el navegador ni apagues la consola</p>
+    <p class="run-note" id="runNote"></p>
+
+    <pre class="log" id="out"></pre>
+    <div class="state" id="state"></div>
+
+    <a class="back" href="index.html">Volver al host</a>
+  </section>
+</main>
+
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var mode = q.get("mode") || "goldhen";
+  var name = mode === "nexhen" ? "NEXHEN" : "GOLDHEN";
+  document.documentElement.setAttribute("data-mode", mode);
+
+  var sub = document.getElementById("runSub");
+  if (sub) sub.textContent = name + " · EJECUTANDO · no cierres el navegador ni apagues la consola";
+
+  var onPs4 = /PlayStation\s*[45]/i.test(navigator.userAgent || "");
+  if (!onPs4) {
+    var note = document.getElementById("runNote");
+    if (note) note.textContent = "not a PS4 browser — este host se ejecuta en la consola";
+  }
+  if (q.get("log") === "1") document.documentElement.setAttribute("data-log", "1");
+})();
+</script>
+
+<script type="module" src="slopkit/jb.js"></script>
+</body>
+</html>

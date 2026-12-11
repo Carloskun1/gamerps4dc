@@ -9,7 +9,7 @@ index.html              portada (DCM // NEXHEN — Dark Dimension)
 host.html               lanza la cadena con el payload elegido
 cache.html              instala el host en la caché offline del navegador
 style.css               diseño completo del host
-js/nexhen.js            detección de firmware, acciones y campo de partículas
+js/nexhen.js            detección de firmware y acciones (fondo estático, sin animaciones)
 nexhen.manifest         lista de archivos de la caché offline
 nexhen.bin              payload nexHEN v1.05 (se ejecuta tras los parches de kernel)
 goldhen_2.4b18.14.bin   enabler GoldHEN para 14.00 / 14.02

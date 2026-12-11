@@ -1,6 +1,6 @@
 /* DCM // NEXHEN — DARK DIMENSION
-   Lógica de la portada: detecta el firmware, arma la ejecución y
-   mantiene el campo de partículas a un coste mínimo (30 fps, ≤64 puntos). */
+   Lógica de la portada: detecta el firmware y arma la ejecución.
+   El fondo es estático: sin canvas, sin bucle de dibujo, sin animaciones. */
 
 (function () {
   "use strict";
@@ -109,126 +109,6 @@
   wire("runNexhen", function () { run("nexhen"); });
   wire("runGoldhen", function () { run("goldhen"); });
   wire("installCache", function () { location.href = "cache.html"; });
-
-  /* ---------- efectos ---------- */
-
-  var FX_KEY = "dcm.fx";
-  var reduced = false;
-  try {
-    reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  } catch (e) {}
-  var fxOn = true;
-  try {
-    fxOn = localStorage.getItem(FX_KEY) !== "off";
-  } catch (e) {}
-  if (reduced) fxOn = false;
-
-  var toggle = document.getElementById("fxToggle");
-  if (toggle) {
-    toggle.textContent = fxOn ? "Efectos: on" : "Efectos: off";
-    toggle.addEventListener("click", function () {
-      fxOn = !fxOn;
-      try { localStorage.setItem(FX_KEY, fxOn ? "on" : "off"); } catch (e) {}
-      toggle.textContent = fxOn ? "Efectos: on" : "Efectos: off";
-      root.className = fxOn ? "dcm" : "dcm fx-off";
-      if (fxOn) start(); else stop();
-    }, false);
-  }
-  root.className = fxOn ? "dcm" : "dcm fx-off";
-
-  /* Campo de partículas con profundidad. Se pausa al ocultar la página y
-     nunca pasa de 64 puntos para no cargar la GPU de la consola. */
-  var canvas = document.getElementById("dimension");
-  var ctx = null;
-  var pts = [];
-  var raf = null;
-  var running = false;
-  var last = 0;
-  var w = 0, h = 0;
-  var DPR = 1;
-
-  function setup() {
-    if (!canvas || !canvas.getContext) return false;
-    ctx = canvas.getContext("2d");
-    return !!ctx;
-  }
-
-  function resize() {
-    if (!ctx) return;
-    DPR = Math.min(window.devicePixelRatio || 1, 1.5);
-    w = window.innerWidth;
-    h = window.innerHeight;
-    canvas.width = Math.floor(w * DPR);
-    canvas.height = Math.floor(h * DPR);
-    canvas.style.width = w + "px";
-    canvas.style.height = h + "px";
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    seed();
-  }
-
-  function seed() {
-    var count = Math.floor((w * h) / 26000);
-    if (count > 64) count = 64;
-    if (count < 18) count = 18;
-    pts = [];
-    for (var i = 0; i < count; i++) {
-      pts.push({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        z: 0.3 + Math.random() * 0.7,
-        r: 0.4 + Math.random() * 1.4,
-        vx: (Math.random() - 0.5) * 0.14,
-        vy: -0.06 - Math.random() * 0.18,
-        hue: Math.random() < 0.22 ? "63,227,214" : (Math.random() < 0.5 ? "110,160,255" : "180,120,255")
-      });
-    }
-  }
-
-  function frame(t) {
-    if (!running) return;
-    raf = window.requestAnimationFrame(frame);
-    if (t - last < 33) return;
-    last = t;
-
-    ctx.clearRect(0, 0, w, h);
-    for (var i = 0; i < pts.length; i++) {
-      var p = pts[i];
-      p.x += p.vx;
-      p.y += p.vy;
-      if (p.y < -8) { p.y = h + 8; p.x = Math.random() * w; }
-      if (p.x < -8) p.x = w + 8;
-      if (p.x > w + 8) p.x = -8;
-      ctx.beginPath();
-      ctx.fillStyle = "rgba(" + p.hue + "," + (0.10 + p.z * 0.42).toFixed(3) + ")";
-      ctx.arc(p.x, p.y, p.r * p.z, 0, 6.2832, false);
-      ctx.fill();
-    }
-  }
-
-  function start() {
-    if (!ctx || running) return;
-    running = true;
-    resize();
-    raf = window.requestAnimationFrame(frame);
-  }
-
-  function stop() {
-    running = false;
-    if (raf) window.cancelAnimationFrame(raf);
-    raf = null;
-    if (ctx) ctx.clearRect(0, 0, w, h);
-  }
-
-  if (fxOn && setup()) {
-    start();
-    window.addEventListener("resize", function () {
-      if (running) resize();
-    }, false);
-    document.addEventListener("visibilitychange", function () {
-      if (document.hidden) stop();
-      else if (fxOn) start();
-    }, false);
-  }
 
   paint();
 })();

@@ -1,8 +1,8 @@
 /* ============================================================
    DCM // NEXHEN — DARK DIMENSION
    Hoja de estilo única del host (14.00 / 14.02).
-   Solo se animan transform y opacity: la GPU del navegador de PS4
-   no aguanta animar sombras, filtros ni gradientes.
+   Sin animation ni transition: el fondo es estático a propósito,
+   para no cargar la GPU del navegador de la PS4.
    ============================================================ */
 
 :root {
@@ -41,15 +41,7 @@ body {
     linear-gradient(180deg, #06041a 0%, #03020a 100%);
 }
 
-/* ---------- capas de fondo ---------- */
-
-#dimension {
-  position: fixed;
-  left: 0; top: 0;
-  width: 100%; height: 100%;
-  z-index: 0;
-  pointer-events: none;
-}
+/* ---------- capas de fondo (estáticas: mismo diseño, sin movimiento) ---------- */
 
 .layers {
   position: fixed;
@@ -66,25 +58,21 @@ body {
   max-width: 1100px; max-height: 1100px;
   border-radius: 50%;
   opacity: 0.55;
-  will-change: transform;
 }
 
 .aurora.a1 {
   left: -22vw; top: -26vw;
   background: radial-gradient(circle, rgba(63, 125, 255, 0.30) 0%, rgba(63, 125, 255, 0.10) 42%, rgba(63, 125, 255, 0) 70%);
-  animation: drift-a 46s ease-in-out infinite;
 }
 
 .aurora.a2 {
   right: -26vw; top: 4vh;
   background: radial-gradient(circle, rgba(180, 75, 255, 0.26) 0%, rgba(120, 40, 220, 0.10) 44%, rgba(120, 40, 220, 0) 72%);
-  animation: drift-b 58s ease-in-out infinite;
 }
 
 .aurora.a3 {
   left: 26vw; bottom: -40vw;
   background: radial-gradient(circle, rgba(63, 227, 214, 0.14) 0%, rgba(63, 227, 214, 0.04) 46%, rgba(63, 227, 214, 0) 72%);
-  animation: drift-a 72s ease-in-out infinite reverse;
 }
 
 /* suelo holográfico en perspectiva */
@@ -101,8 +89,6 @@ body {
   -webkit-transform-origin: 50% 100%;
   transform-origin: 50% 100%;
   opacity: 0.5;
-  animation: floor 24s linear infinite;
-  will-change: transform;
 }
 
 .fade-floor {
@@ -118,60 +104,21 @@ body {
   width: 46vw; height: 46vw;
   max-width: 620px; max-height: 620px;
   opacity: 0.5;
-  animation: spin 120s linear infinite;
-  will-change: transform;
 }
 
 .rings svg { width: 100%; height: 100%; display: block; }
 
 .scan {
   position: absolute;
-  left: 0; right: 0;
+  left: 0; right: 0; top: -12vh;
   height: 34vh;
   background: linear-gradient(180deg, rgba(110, 160, 255, 0) 0%, rgba(110, 160, 255, 0.055) 50%, rgba(110, 160, 255, 0) 100%);
-  animation: scan 14s linear infinite;
-  will-change: transform;
 }
 
 .vignette {
   position: absolute;
   left: 0; top: 0; right: 0; bottom: 0;
   background: radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0) 42%, rgba(2, 1, 8, 0.72) 100%);
-}
-
-@keyframes drift-a {
-  0%   { -webkit-transform: translate3d(0, 0, 0); transform: translate3d(0, 0, 0); }
-  50%  { -webkit-transform: translate3d(4%, 3%, 0); transform: translate3d(4%, 3%, 0); }
-  100% { -webkit-transform: translate3d(0, 0, 0); transform: translate3d(0, 0, 0); }
-}
-@keyframes drift-b {
-  0%   { -webkit-transform: translate3d(0, 0, 0); transform: translate3d(0, 0, 0); }
-  50%  { -webkit-transform: translate3d(-5%, 4%, 0); transform: translate3d(-5%, 4%, 0); }
-  100% { -webkit-transform: translate3d(0, 0, 0); transform: translate3d(0, 0, 0); }
-}
-@keyframes floor {
-  0%   { -webkit-transform: perspective(680px) rotateX(74deg) translateY(0); transform: perspective(680px) rotateX(74deg) translateY(0); }
-  100% { -webkit-transform: perspective(680px) rotateX(74deg) translateY(88px); transform: perspective(680px) rotateX(74deg) translateY(88px); }
-}
-@keyframes spin {
-  0%   { -webkit-transform: rotate(0deg); transform: rotate(0deg); }
-  100% { -webkit-transform: rotate(360deg); transform: rotate(360deg); }
-}
-@keyframes scan {
-  0%   { -webkit-transform: translate3d(0, -40vh, 0); transform: translate3d(0, -40vh, 0); }
-  100% { -webkit-transform: translate3d(0, 108vh, 0); transform: translate3d(0, 108vh, 0); }
-}
-@keyframes pulse {
-  0%, 100% { opacity: 0.35; }
-  50%      { opacity: 1; }
-}
-@keyframes breathe {
-  0%, 100% { -webkit-transform: scale(1); transform: scale(1); opacity: 0.7; }
-  50%      { -webkit-transform: scale(1.04); transform: scale(1.04); opacity: 1; }
-}
-@keyframes ring-run {
-  0%   { -webkit-transform: rotate(0deg); transform: rotate(0deg); }
-  100% { -webkit-transform: rotate(360deg); transform: rotate(360deg); }
 }
 
 /* ---------- estructura ---------- */
@@ -266,26 +213,10 @@ body {
   border-radius: 50%;
   background: var(--turq);
   box-shadow: 0 0 10px rgba(63, 227, 214, 0.9);
-  animation: pulse 3.4s ease-in-out infinite;
 }
 
 html[data-fw="none"] .dot { background: #b4426a; box-shadow: 0 0 10px rgba(180, 66, 106, 0.8); }
 html[data-fw="none"] #sysFw { color: #b98ca0; }
-
-.fx-toggle {
-  margin-left: 16px;
-  padding: 5px 9px;
-  border: 1px solid var(--line);
-  background: rgba(15, 12, 40, 0.6);
-  border-radius: 2px;
-  color: var(--muted);
-  font: inherit;
-  font-size: 10px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-.fx-toggle:hover { color: var(--silver); border-color: rgba(150, 175, 255, 0.4); }
 
 /* ---------- rejilla principal ---------- */
 
@@ -392,8 +323,6 @@ html[data-fw="none"] #sysFw { color: #b98ca0; }
   text-align: left;
   cursor: pointer;
   overflow: hidden;
-  -webkit-transition: border-color 0.25s, box-shadow 0.25s, -webkit-transform 0.18s;
-  transition: border-color 0.25s, box-shadow 0.25s, transform 0.18s;
 }
 
 .act:hover, .act:focus {
@@ -402,22 +331,6 @@ html[data-fw="none"] #sysFw { color: #b98ca0; }
   -webkit-transform: translateY(-1px);
   transform: translateY(-1px);
   outline: none;
-}
-
-.act .bar {
-  content: "";
-  position: absolute;
-  left: 0; top: 0; bottom: 0;
-  width: 34%;
-  background: linear-gradient(90deg, rgba(140, 170, 255, 0) 0%, rgba(150, 180, 255, 0.16) 50%, rgba(140, 170, 255, 0) 100%);
-  -webkit-transform: translateX(-140%);
-  transform: translateX(-140%);
-  -webkit-transition: -webkit-transform 0.7s;
-  transition: transform 0.7s;
-}
-.act:hover .bar, .act:focus .bar {
-  -webkit-transform: translateX(330%);
-  transform: translateX(330%);
 }
 
 .act-line {
@@ -623,8 +536,6 @@ html[data-fw="none"] #sysFw { color: #b98ca0; }
   border: 1px solid rgba(120, 150, 255, 0);
   border-top-color: var(--turq);
   border-right-color: rgba(180, 75, 255, 0.75);
-  animation: ring-run 1.5s linear infinite;
-  will-change: transform;
 }
 .ring i.core-dot {
   left: 50%; top: 50%;
@@ -633,7 +544,6 @@ html[data-fw="none"] #sysFw { color: #b98ca0; }
   border: 0;
   background: #cfd8f5;
   box-shadow: 0 0 22px rgba(140, 170, 255, 1);
-  animation: pulse 2.2s ease-in-out infinite;
 }
 
 .run-msg {
@@ -655,7 +565,7 @@ html[data-fw="none"] #sysFw { color: #b98ca0; }
   color: #7e86a6;
 }
 
-body.done .ring i.arc { border-top-color: var(--turq); border-right-color: rgba(63, 227, 214, 0.4); animation-duration: 6s; }
+body.done .ring i.arc { border-top-color: var(--turq); border-right-color: rgba(63, 227, 214, 0.4); }
 body.done .run-msg { color: #9df0e6; }
 body.fail .run-msg { color: #ffc46b; }
 body.fail .ring i.arc { border-top-color: #ffc46b; border-right-color: rgba(255, 196, 107, 0.35); }
@@ -745,25 +655,6 @@ body.done .back, body.fail .back { display: inline-block; }
   width: 0%; height: 100%;
   background: linear-gradient(90deg, var(--turq), var(--neon));
   box-shadow: 0 0 14px rgba(150, 100, 255, 0.8);
-  -webkit-transition: width 0.3s;
-  transition: width 0.3s;
-}
-
-/* ---------- modo sin efectos ---------- */
-
-html.fx-off .aurora,
-html.fx-off .grid,
-html.fx-off .rings,
-html.fx-off .scan,
-html.fx-off .ring i.arc {
-  animation: none;
-}
-html.fx-off #dimension { display: none; }
-html.fx-off .dot { animation: none; opacity: 1; }
-
-@media (prefers-reduced-motion: reduce) {
-  .aurora, .grid, .rings, .scan, .ring i.arc, .dot, .ring i.core-dot { animation: none; }
-  #dimension { display: none; }
 }
 
 /* ---------- adaptación ---------- */
